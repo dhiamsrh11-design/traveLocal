@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>traveLocal — Travel Blog</title>
+  <link rel="stylesheet" href="article.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR (MATCHING FOOD HUNTING PAGE) -->
+  <header class="topbar">
+    <a href="foodhunting.html" class="brand">
+      <svg class="brand-globe-svg" viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="18" r="15.5"></circle>
+        <path d="M9.2 5.2c-.8 2.4-1.3 5.2-.6 7.8.6 2.2 2.4 3.4 4.1 4.4 1.3.8 1.5 2-.3 2.5-1.6.4-1.8 2-.5 3.1 1.4 1.2 3.4 1.4 4.5 2.9 1 1.4.4 3.4-.5 4.8"></path>
+        <path d="M18.8 14.8c-1.8-.3-3.5.7-3.8 2.4-.3 1.7.8 3.1 2.2 4.1 1.1.8 1.3 2.3.5 3.5-.7 1-.2 2.2 1 2.4 1.5.2 2.7-1.1 3.1-2.6.5-1.9.1-4.2-.8-6-.7-1.5-.8-3.5-2.2-3.8z"></path>
+        <path d="M21.8 3.2c-.4 2.2-.3 4.6.4 6.7.6 1.8 2.3 2.4 3.8 1.7 1.2-.6 2.3-.1 2.8 1.1.7 1.8.4 4.1-.3 6-.6 1.6-1.4 3.1-1.9 4.7-.4 1.3-.3 2.8.2 4.1"></path>
+        <path d="M28.2 19.6c1.5.3 2.8 1.3 3.4 2.7"></path>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-travel">trave</span><span class="brand-local">Local</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#home">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="article.html" class="active">Blog</a>
+      <a href="#destination">Destination</a>
+      <a href="foodhunting.html">Food</a>
+    </nav>
+
+    <div class="topbar-right">
+      <label class="search-box">
+        <input type="search" id="navSearchInput" placeholder="Search" aria-label="Navbar Search" />
+        <svg class="search-icon-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </label>
+
+      <a href="#profile" class="user-icon" aria-label="User Profile">
+        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+          <circle cx="14" cy="14" r="12.2" fill="none" stroke="currentColor" stroke-width="2.3"></circle>
+          <defs>
+            <clipPath id="profileClip">
+              <circle cx="14" cy="14" r="11.1"></circle>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#profileClip)">
+            <circle cx="14" cy="10.8" r="4.3" fill="currentColor"></circle>
+            <path d="M4.5 25.5c0-4.6 4.2-7.8 9.5-7.8s9.5 3.2 9.5 7.8z" fill="currentColor"></path>
+          </g>
+        </svg>
+      </a>
+
+      <a href="#logout" class="logout-link">LogOut</a>
+    </div>
+  </header>
+
+  <!-- MAIN BLOG CONTENT WITH SOFT BACKGROUND IMAGE -->
+  <main class="blog-page">
+    <div class="blog-container">
+
+      <!-- TOP HEADER ROW: TITLE + META ON LEFT, SEARCH BOX ON RIGHT -->
+      <div class="blog-top-bar">
+        <div class="blog-heading-group">
+          <h1 class="blog-title">Travel Blog</h1>
+          <p class="blog-meta">By traveLocal Team | Perak Explorer | Jan 10, 2025</p>
+          <p class="blog-subtitle">Stories, tips and guides for your next adventure.</p>
+        </div>
+
+        <label class="article-search-box">
+          <input type="search" id="articleSearchInput" placeholder="Search" aria-label="Search articles" />
+          <svg class="article-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </label>
+      </div>
+
+      <!-- CATEGORY PILL FILTERS -->
+      <div class="filter-pills" role="group" aria-label="Article Categories">
+        <button type="button" class="pill-btn active" data-category="all">All</button>
+        <button type="button" class="pill-btn" data-category="travel guide">Travel Guide</button>
+        <button type="button" class="pill-btn" data-category="food experience">Food Experience</button>
+        <button type="button" class="pill-btn" data-category="tips">Tips</button>
+        <button type="button" class="pill-btn" data-category="itinerary">Itinerary</button>
+        <button type="button" class="pill-btn" data-category="hidden gems">Hidden Gems</button>
+      </div>
+
+      <!-- ARTICLES GRID (3 COLUMNS) -->
+      <section class="articles-grid" id="articlesGrid" aria-label="Blog Articles">
+
+        <!-- Card 1 -->
+        <article class="article-card" data-category="travel guide">
+          <div class="article-thumb thumb-castle">
+            <img src="images/kelliecastle.png" alt="10 Hidden Gems in Perak That You Should Visit" onerror="this.style.display='none'" />
+            <span class="article-fallback-tag">KELLIE'S CASTLE</span>
+          </div>
+          <div class="article-body">
+            <span class="article-badge">Travel Guide</span>
+            <h2>10 Hidden Gems in Perak That You Should Visit</h2>
+            <p class="article-footer-meta">May 12, 2025 • By Rina Farhana</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="article-card" data-category="food experience">
+          <div class="article-thumb thumb-rendang">
+            <img src="images/rendang.png" alt="A Food Hunter's Guide to Ipoh" onerror="this.style.display='none'" />
+            <span class="article-fallback-tag">IPOH FOOD TRAIL</span>
+          </div>
+          <div class="article-body">
+            <span class="article-badge">Food Experience</span>
+            <h2>A Food Hunter's Guide to Ipoh</h2>
+            <p class="article-footer-meta">Nov 16, 2025 • By Nabila Z.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="article-card" data-category="tips">
+          <div class="article-thumb thumb-cave">
+            <img src="images/views.png" alt="How to Plan a Perfect weekend Getaway" onerror="this.style.display='none'" />
+            <span class="article-fallback-tag">PERAK GETAWAY</span>
+          </div>
+          <div class="article-body">
+            <span class="article-badge">Tips</span>
+            <h2>How to Plan a Perfect weekend Getaway</h2>
+            <p class="article-footer-meta">Sept 03, 2025 • By Ashikin Razak</p>
+          </div>
+        </article>
+
+        <!-- Extra Articles (Hidden until "Load more Articles" is clicked) -->
+        <article class="article-card extra-article" data-category="itinerary" style="display: none;">
+          <div class="article-thumb thumb-taiping">
+            <img src="images/taiping.png" alt="2D1N Taiping Heritage & Lake Gardens Itinerary" onerror="this.style.display='none'" />
+            <span class="article-fallback-tag">TAIPING 2D1N</span>
+          </div>
+          <div class="article-body">
+            <span class="article-badge">Itinerary</span>
+            <h2>2D1N Taiping Heritage &amp; Lake Gardens Itinerary</h2>
+            <p class="article-footer-meta">Oct 08, 2025 • By Hakimah M.</p>
+          </div>
+        </article>
+
+        <article class="article-card extra-article" data-category="hidden gems" style="display: none;">
+          <div class="article-thumb thumb-teluk-intan">
+            <img src="images/telukintan.png" alt="Secret Kopitiams & Leaning Tower Spots in Teluk Intan" onerror="this.style.display='none'" />
+            <span class="article-fallback-tag">TELUK INTAN</span>
+          </div>
+          <div class="article-body">
+            <span class="article-badge">Hidden Gems</span>
+            <h2>Secret Kopitiams &amp; Leaning Tower Spots in Teluk Intan</h2>
+            <p class="article-footer-meta">Dec 02, 2025 • By Daniel H.</p>
+          </div>
+        </article>
+
+        <article class="article-card extra-article" data-category="food experience" style="display: none;">
+          <div class="article-thumb thumb-kuala-kangsar">
+            <img src="images/laksa.png" alt="Royal Town Eats: Laksa & Satay in Kuala Kangsar" onerror="this.style.display='none'" />
+            <span class="article-fallback-tag">KUALA KANGSAR</span>
+          </div>
+          <div class="article-body">
+            <span class="article-badge">Food Experience</span>
+            <h2>Royal Town Eats: Laksa &amp; Satay in Kuala Kangsar</h2>
+            <p class="article-footer-meta">Jan 19, 2026 • By Afiqah S.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- LOAD MORE BUTTON -->
+      <div class="load-more-wrap">
+        <button type="button" class="btn-load-more" id="loadMoreBtn">Load more Articles</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="article.js"></script>
+</body>
+</html>

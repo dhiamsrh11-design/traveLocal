@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>traveLocal — Discover the Food Hunting Spots Across Perak</title>
+  <link rel="stylesheet" href="foodhunting.css" />
+</head>
+<body>
+
+ <!-- TOP NAVIGATION BAR (MONOCHROME SVG ICONS) -->
+<header class="topbar">
+  <a href="#food" class="brand">
+  <svg class="brand-globe-svg" viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Outer globe circle -->
+    <circle cx="18" cy="18" r="15.5"></circle>
+    <!-- Left landmass (Americas style outline) -->
+    <path d="M9.2 5.2c-.8 2.4-1.3 5.2-.6 7.8.6 2.2 2.4 3.4 4.1 4.4 1.3.8 1.5 2-.3 2.5-1.6.4-1.8 2-.5 3.1 1.4 1.2 3.4 1.4 4.5 2.9 1 1.4.4 3.4-.5 4.8"></path>
+    <!-- Center landmass (Africa / island style outline) -->
+    <path d="M18.8 14.8c-1.8-.3-3.5.7-3.8 2.4-.3 1.7.8 3.1 2.2 4.1 1.1.8 1.3 2.3.5 3.5-.7 1-.2 2.2 1 2.4 1.5.2 2.7-1.1 3.1-2.6.5-1.9.1-4.2-.8-6-.7-1.5-.8-3.5-2.2-3.8z"></path>
+    <!-- Right landmass (Asia / Australia style outline) -->
+    <path d="M21.8 3.2c-.4 2.2-.3 4.6.4 6.7.6 1.8 2.3 2.4 3.8 1.7 1.2-.6 2.3-.1 2.8 1.1.7 1.8.4 4.1-.3 6-.6 1.6-1.4 3.1-1.9 4.7-.4 1.3-.3 2.8.2 4.1"></path>
+    <path d="M28.2 19.6c1.5.3 2.8 1.3 3.4 2.7"></path>
+  </svg>
+  <span class="brand-text">
+    <span class="brand-travel">trave</span><span class="brand-local">Local</span>
+  </span>
+</a>
+
+  <nav class="nav-links" aria-label="Main Navigation">
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="article.html">Blog</a>
+    <a href="#destination">Destination</a>
+    <a href="foodhunting.html" class="active">Food</a>
+  </nav>
+
+  <div class="topbar-right">
+    <label class="search-box">
+      <input type="search" id="searchInput" placeholder="Search" aria-label="Search" />
+      <!-- Magnifying glass icon -->
+      <svg class="search-icon-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+    </label>
+
+   <a href="#profile" class="user-icon" aria-label="User Profile">
+  <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+    <!-- Outer ring -->
+    <circle cx="14" cy="14" r="12.2" fill="none" stroke="currentColor" stroke-width="2.3"></circle>
+    <!-- Clip to inside of circle so shoulder stays neatly inside -->
+    <defs>
+      <clipPath id="profileClip">
+        <circle cx="14" cy="14" r="11.1"></circle>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#profileClip)">
+      <!-- Head -->
+      <circle cx="14" cy="10.8" r="4.3" fill="currentColor"></circle>
+      <!-- Shoulders -->
+      <path d="M4.5 25.5c0-4.6 4.2-7.8 9.5-7.8s9.5 3.2 9.5 7.8z" fill="currentColor"></path>
+    </g>
+  </svg>
+</a>
+
+    <a href="#logout" class="logout-link">LogOut</a>
+  </div>
+</header>
+
+  <!-- SECTION 1: HERO + TEAL CATEGORY STRIP -->
+  <section id="food" class="hero-section">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <h1>
+          Discover the Food<br />
+          Hunting Spots<br />
+          Across Perak
+        </h1>
+        <p class="hero-desc">
+          Explore culitary tressures beyond Ipoh,<br />
+          into the heritae town of Taiping,<br />
+          Teluk Intan and more.
+        </p>
+        <a href="#spots-section" class="btn-explore">Start Exploring</a>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-photo-card photo-street">
+          <img
+            src="images/home1.png"
+            alt="Heritage shophouse street dining"
+            onerror="this.style.display='none'; this.parentElement.classList.add('fallback-active');"
+          />
+        </div>
+
+        <div class="hero-photo-card photo-kopitiam">
+          <img
+            src="images/home2.png"
+            alt="Kopitiam coffee, nood
+            onerror="this.style.display='none'; this.parentElement.classList.add('fallback-active');"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAL CATEGORY BAR -->
+    <div class="category-strip" role="group" aria-label="Food Categories">
+      <button type="button" class="cat-item" data-category="kopitiam">
+        <span class="cat-circle cat-kopitiam">
+          <img src="images/kopitiams.png" alt="" onerror="this.style.display='none'" />
+          <span class="cat-emoji" aria-hidden="true">☕</span>
+        </span>
+        <span>Kopitiams</span>
+      </button>
+
+      <button type="button" class="cat-item" data-category="street food">
+        <span class="cat-circle cat-street">
+          <img src="images/streetfood.png" alt="" onerror="this.style.display='none'" />
+          <span class="cat-emoji" aria-hidden="true">🍢</span>
+        </span>
+        <span>Street<br />Food</span>
+      </button>
+
+      <button type="button" class="cat-item" data-category="family restaurant">
+        <span class="cat-circle cat-family">
+          <img src="images/familyrestaurant.png" alt="" onerror="this.style.display='none'" />
+          <span class="cat-emoji" aria-hidden="true">🍽️</span>
+        </span>
+        <span>Family<br />Restaurants</span>
+      </button>
+
+      <button type="button" class="cat-item" data-category="cafe">
+        <span class="cat-circle cat-cafe">
+          <img src="images/cafes.png" alt="" onerror="this.style.display='none'" />
+          <span class="cat-emoji" aria-hidden="true">🥐</span>
+        </span>
+        <span>Cafes</span>
+      </button>
+
+      <button type="button" class="cat-item" data-category="halal gems">
+        <span class="cat-circle cat-halal">
+          <img src="images/halalgems.png" alt="" onerror="this.style.display='none'" />
+          <span class="cat-emoji" aria-hidden="true">🍛</span>
+        </span>
+        <span>Halal<br />Gems</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FOOD CARDS GRID + WRITE A REVIEW SIDEBAR -->
+  <main id="spots-section" class="spots-section">
+    <div class="spots-layout">
+
+      <!-- LEFT: 3x2 FOOD SPOTS GRID -->
+      <div class="food-grid" id="foodGrid">
+
+        <!-- Card 1 -->
+        <article class="food-card" data-category="kopitiam" data-location="taiping">
+          <div class="card-thumb thumb-toast">
+            <img src="images/peaceandgrace.png" alt="Peace & Grace Kopitiam" onerror="this.style.display='none'" />
+            <span class="thumb-icon" aria-hidden="true">🍞</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-loc">Taiping</span>
+            <span class="badge badge-cat">Kopitiam</span>
+          </div>
+          <h3>Peace &amp; Grace<br />Kopitiam</h3>
+          <p class="rating"><span class="star">★</span> <strong>4.7</strong> (120 reviews)</p>
+          <p class="price">RM 5 – RM 15</p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="food-card" data-category="cafe" data-location="ipoh">
+          <div class="card-thumb thumb-cake">
+            <img src="images/burps&giggles.png" alt="Burps & Giggles" onerror="this.style.display='none'" />
+            <span class="thumb-icon" aria-hidden="true">🍰</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-loc">Ipoh</span>
+            <span class="badge badge-cat">Cafe</span>
+          </div>
+          <h3>Burps &amp; Giggles</h3>
+          <p class="rating"><span class="star">★</span> <strong>4.7</strong> (550 reviews)</p>
+          <p class="price">RM 10 – RM 25</p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="food-card" data-category="halal gems" data-location="kuala kangsar">
+          <div class="card-thumb thumb-satay">
+            <img src="images/warungsatayperak.png" alt="Warung satay Perak" onerror="this.style.display='none'" />
+            <span class="thumb-icon" aria-hidden="true">🍢</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-loc">Kuala Kangsar</span>
+            <span class="badge badge-cat">Halal Gems</span>
+          </div>
+          <h3>Warung satay Perak</h3>
+          <p class="rating"><span class="star">★</span> <strong>4.9</strong> (182 reviews)</p>
+          <p class="price">RM 5 – RM 10</p>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="food-card" data-category="family restaurant" data-location="lumut">
+          <div class="card-thumb thumb-fish">
+            <img src="images/ikanbakar.png" alt="Medan Ikan Bakar" onerror="this.style.display='none'" />
+            <span class="thumb-icon" aria-hidden="true">🐟</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-loc">Lumut</span>
+            <span class="badge badge-cat">Family Restaurant</span>
+          </div>
+          <h3>Medan Ikan Bakar</h3>
+          <p class="rating"><span class="star">★</span> <strong>4.8</strong> (310 reviews)</p>
+          <p class="price">RM 10 – RM 20</p>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="food-card" data-category="halal gems" data-location="ipoh">
+          <div class="card-thumb thumb-kopi">
+            <img src="images/kopiyangsuan.png" alt="Kedai Kopi Yong Suan" onerror="this.style.display='none'" />
+            <span class="thumb-icon" aria-hidden="true">☕</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-loc">Ipoh</span>
+            <span class="badge badge-cat">Halal Gems</span>
+          </div>
+          <h3>Kedai Kopi Yong Suan</h3>
+          <p class="rating"><span class="star">★</span> <strong>4.9</strong> (2.1k reviews)</p>
+          <p class="price">RM 15 – RM 25</p>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="food-card" data-category="street food" data-location="taiping">
+          <div class="card-thumb thumb-kuih">
+            <img src="images/kuihwarisan.png" alt="Gerai Kuih Warisan" onerror="this.style.display='none'" />
+            <span class="thumb-icon" aria-hidden="true">🍡</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-loc">Taiping</span>
+            <span class="badge badge-cat">Street Food</span>
+          </div>
+          <h3>Gerai Kuih Warisan</h3>
+          <p class="rating"><span class="star">★</span> <strong>4.8</strong> (195 reviews)</p>
+          <p class="price">RM 2 – RM 5</p>
+        </article>
+
+      </div>
+
+      <!-- RIGHT: WRITE A REVIEW & ACTIVE REVIEWS PANEL -->
+      <aside class="review-panel" aria-label="Write A Review">
+        <h2>Write A Review</h2>
+        <p class="rate-label">Rate your experience:</p>
+
+        <div class="stars-input" id="starRating" role="radiogroup" aria-label="Rate your experience from 1 to 5 stars">
+          <button type="button" class="star-btn active" data-value="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn active" data-value="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn active" data-value="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn active" data-value="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn active" data-value="5" aria-label="5 stars">★</button>
+        </div>
+
+        <form class="review-form" id="reviewForm">
+          <div class="spot-select-wrap">
+            <span class="spot-avatar" aria-hidden="true">👤</span>
+            <select id="spotSelect" aria-label="Select Spot">
+              <option value="" selected disabled>Select Spot</option>
+              <option value="Peace & Grace Kopitiam">Peace &amp; Grace Kopitiam</option>
+              <option value="Burps & Giggles">Burps &amp; Giggles</option>
+              <option value="Warung satay Perak">Warung satay Perak</option>
+              <option value="Medan Ikan Bakar">Medan Ikan Bakar</option>
+              <option value="Kedai Kopi Yang Suan">Kedai Kopi Yang Suan</option>
+              <option value="Gerai Kuih Warisan">Gerai Kuih Warisan</option>
+            </select>
+          </div>
+
+          <textarea id="reviewComment" placeholder="Tell us about your visit..." aria-label="Tell us about your visit"></textarea>
+
+          <button type="submit" class="btn-submit-review">Submit Review</button>
+          <p class="badge-hint">Earn badges &amp; points for travel scout status!</p>
+        </form>
+
+        <div class="active-reviews" id="activeReviews">
+          <h3>Active Reviews</h3>
+          <p class="recent-subtitle">Recent Foodie Spot reviews</p>
+
+          <div class="review-item">
+            <span class="reviewer-avatar" aria-hidden="true">👤</span>
+            <p class="review-quote">
+              <strong>Alice T. says:</strong> &ldquo;Peace and Grace: The kaya toast is incredible crispy and must try!&rdquo; - 5 mins ago
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="foodhunting.js"></script>
+</body>
+</html>
